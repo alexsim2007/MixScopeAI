@@ -1,0 +1,26 @@
+node_modules/
+dist/
+coverage/
+.tdd/
+.env
+.env.*
+!.env.example
+*.log
+playwright-report/
+test-results/
+.DS_Store
+public/models/
+*.wav
+*.mp3
+
+# Локальные инструкции и рабочие записи агентов
+.codex/
+.cursor/
+AGENTS.md
+/START.md
+/STATUS.md
+/docs/TEAM.md
+/docs/TDD.md
+/docs/PLAN.md
+/docs/LOG.md
+/docs/aborted/
