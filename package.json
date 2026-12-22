@@ -1,0 +1,22 @@
+{
+  "name": "mixscope-ai",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'tests/{unit,integration,e2e}/**/*.test.{ts,mjs}'",
+    "verify": "node tools/verify.mjs"
+  },
+  "dependencies": {"react":"^19","react-dom":"^19"},
+  "devDependencies": {
+    "@eslint/js":"^10", "eslint":"^10", "typescript-eslint":"^8",
+    "@types/node":"^24", "@types/react":"^19", "@types/react-dom":"^19",
+    "typescript":"^6", "vite":"^8", "@vitejs/plugin-react":"^6", "playwright":"^1"
+  }
+}
