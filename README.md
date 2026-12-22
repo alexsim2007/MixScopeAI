@@ -1,25 +1,46 @@
 # MixScope AI
 
-Учебное веб-приложение для технического анализа аудиомиксов. Сейчас готов пустой каркас. [Спецификация](docs/PRODUCT.md) описывает будущие возможности.
+MixScope AI is a browser-based audio analysis project for people learning to mix music. I’m building it as part of my coursework to explore how measurements can help you decide what to listen for when comparing your mix with a reference track.
 
-## Локальный запуск
+Take the low end, for example. If your mix has more energy below 250 Hz than the reference, should you turn down the bass? It depends on the arrangement. A useful next step is to listen to the kick and bass separately, then together, and compare the two tracks at a similar volume.
 
-Понадобится Node.js 24.x с npm. В новой копии проекта выполните в корневой папке
+That’s the kind of feedback I want MixScope to give. The goal is to connect each measurement to something you can try in FL Studio and check by ear.
+
+## Design goals
+
+- Keep audio in the browser. Use the Web Audio API for decoding and playback and run the analysis in a Web Worker.
+- Compare the mix with a reference track or a genre profile. Treat both as context, not a target.
+- Make the full report available without AI. Let an optional local model help select relevant explanations.
+
+The [project specification](docs/PRODUCT.md) covers the measurement methods, accuracy targets, and privacy requirements in more detail. It’s written in Russian.
+
+## Local development
+
+Use Node.js 24.x and npm. From the project root, run
 
 ```sh
 npm ci
-npx playwright install chromium
 npm run dev
 ```
 
-Откройте адрес из строки Local в терминале. На этом этапе у пустой страницы есть только название вкладки MixScope AI. Для остановки нажмите Ctrl+C.
+Open the local URL printed by Vite. Press Ctrl+C to stop the server.
 
-## Просмотр кода
+### Running checks
 
-Откройте всю папку в VS Code или Cursor. Начните с `index.html`, затем посмотрите команды в `package.json`, настройки Vite и TypeScript. В разделе Source Control можно читать изменения по строкам. Для истории в терминале используйте `git log --oneline`, для последнего коммита — `git show`.
+Install Chromium once for the Playwright browser tests, then run the full set of checks.
 
-## Проверки
+```sh
+npx playwright install chromium
+npm run verify
+```
 
-- `npm run verify` запускает проверки инфраструктуры, ESLint, TypeScript, сборку и имеющиеся тесты приложения.
-- `npm test` запускает только тесты продукта. Пока их нет.
-- `npm run build` создаёт статические файлы в `dist/`. Для просмотра сборки выполните `npm run preview`.
+This runs the tooling checks, ESLint, TypeScript, the production build, and the application tests. To run just the application tests, use `npm test`.
+
+### Previewing the production build
+
+```sh
+npm run build
+npm run preview
+```
+
+Vite writes the static files to `dist/` and serves them locally for preview.
